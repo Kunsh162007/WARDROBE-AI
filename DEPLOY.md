@@ -87,47 +87,57 @@ Access the app at `http://localhost:8501`.
 
 ---
 
-## ☁️ Option 3: Professional Cloud Deployment (Recommended)
+## ☁️ Option 3: Professional Hackathon Deployment (No Credit Card)
 
-Follow these steps exactly to get your app live for the hackathon judges.
+Follow these steps to get a professional live link for judges without needing a credit card.
 
-### Step 1: Push to GitHub
+### 🚀 Step 1: Deploy to Hugging Face Spaces (Recommended)
 
-1. Create a new **Public** repository on [GitHub](https://github.com/new).
-2. Run these commands in your project folder:
+Hugging Face is the gold standard for AI hackathons. It's free and doesn't require card details.
+
+1. **Create Account:** Sign up at [huggingface.co](https://huggingface.co/).
+2. **New Space:** Click **New** → **Space**.
+3. **Configure Space:**
+   - **Space Name:** `wardrobe-ai`
+   - **SDK:** `Docker` (Blank template)
+   - **Public:** Yes
+4. **Connect GitHub:**
+   - Scroll down to "Connect a repository" or push your code manually.
+   - **Easiest:** Use the [GitHub Integration](https://huggingface.co/settings/tokens) to sync your repo.
+5. **Add Secrets (API Key):**
+   - Go to **Settings** → **Variables and secrets**.
+   - Add a Secret: `GEMINI_API_KEY` = `your_actual_key_here`.
+6. **Deploy!** Hugging Face will automatically build your Docker image and provide a public URL.
+
+---
+
+### 🛡️ Step 2: The "Judge-Proof" Backup (Local Tunnel)
+
+If cloud deployment fails during the hackathon, use **Zrok**. It allows judges to access the app running **on your laptop** via a secure public link.
+
+1. **Download Zrok:** Get it from [zrok.io](https://zrok.io/).
+2. **Enable Zrok:**
 
    ```bash
-   git init
-   git add .
-   git commit -m "Initial commit - Hackathon Ready 🚀"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   git push -u origin main
+   zrok enable <your_token>
    ```
 
-### Step 2: Deploy the Backend (Render)
+3. **Run your app locally:**
 
-1. Log in to [Render.com](https://dashboard.render.com).
-2. Click **New +** → **Blueprint**.
-3. Connect your GitHub repository.
-4. Render will automatically detect `render.yaml` and set up the services.
-5. **Critical:** Go to the `ecostyle-api` service → **Environment** → Add:
-   - `GEMINI_API_KEY`: `your_actual_key_here`
-6. Note down your API URL (e.g., `https://ecostyle-api.onrender.com`).
-
-### Step 3: Deploy the Frontend (Streamlit Cloud)
-
-1. Go to [share.streamlit.io](https://share.streamlit.io).
-2. Click **New app** → Select your GitHub repo.
-3. Set these paths:
-   - **Main file path:** `frontend/app.py`
-4. Click **Advanced settings** and add your secrets:
-
-   ```toml
-   API_URL = "https://your-backend-url.onrender.com"
+   ```bash
+   docker-compose up --build
    ```
 
-5. Click **Deploy!**
+4. **Create Tunnel:**
+   In a new terminal, run:
+
+   ```bash
+   zrok share public http://localhost:7860
+   ```
+
+5. **Share Link:** Zrok will give you a link (e.g., `https://xyz.zrok.io`) that you can give to the judges.
+
+---
 
 ---
 

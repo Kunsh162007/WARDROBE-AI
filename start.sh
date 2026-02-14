@@ -11,4 +11,4 @@ sleep 5
 
 # 3. Start Frontend in the foreground
 echo "🎨 Starting Frontend UI on port 7860..."
-cd /app/frontend && streamlit run app.py --server.port 7860 --server.address 0.0.0.0 --server.headless true
+cd /app/frontend && streamlit run app.py --server.port 7860 --server.address 0.0.0.0 --server.headless true --server.enableCORS false --server.enableXsrfProtection false
