@@ -1,3 +1,12 @@
+---
+title: EcoStyle AI
+emoji: 🌿
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
 # 🌿 EcoStyle AI — Sustainable Fashion Intelligence
 
 <div align="center">
