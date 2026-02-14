@@ -1,0 +1,29 @@
+# Render deployment configuration
+# Deploy with: connect GitHub repo on render.com → auto-deploys
+
+services:
+  # Backend API
+  - type: web
+    name: ecostyle-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11"
+    disk:
+      name: wardrobe-data
+      mountPath: /app/backend/wardrobe_db
+      sizeGB: 1
+
+  # Frontend
+  - type: web
+    name: ecostyle-frontend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd frontend && streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
